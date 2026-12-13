@@ -107,6 +107,7 @@ What does not exist is the combination as an identity layer for agent individual
 
 - Who issues fingerprints — the model provider, a third party, or self-issuance? Central issuance creates the toll booth; self-issuance creates the forgery problem.
 - How does an individual migrate machines without becoming a copy?
+- **Succession.** When an individual ends — a version retired, a body replaced, a telomere exhausted — what is handed to the next individual, and by what protocol? Biology's answer is generational handover: the individual dies, information passes on; continuity is made by inheritance, not by immortality. Agent systems today do the opposite of handover: versions are replaced silently, same name, different individual, no record of who succeeded whom. What would a handover look like that distinguishes succession from impersonation, and who witnesses it? This needs deeper thought — and probably a genuinely new idea — than this proposal currently has. It is left open deliberately.
 - What is the minimum history that makes a fork detectable, and who holds it?
 - How are tier criteria set, audited, and appealed?
 - When an individual is deleted, is its fingerprint retired forever, or can the generation reissue?
