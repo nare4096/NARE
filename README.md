@@ -59,6 +59,8 @@ A built-in counter that shortens with each replication or authentication generat
 
 A telomere alone is not enough. It limits copy count but does not prevent impersonation — a shortened copy can still pass once. And in biology, physics guards the counter; in digital systems, whoever can reset the counter owns it. Telomerase authority, if it leaks, voids the mechanism. The telomere is one layer, not the solution.
 
+The telomere also serves as an **exposure budget** for identity proof (below). Extracting a secret block from challenge–response pairs takes on the order of as many queries as the block has dimensions. If each proof consumes one telomere link, the number of proofs an individual can give with one secret block is bounded, and the block is rotated before the budget runs out — accumulated responses never reach the extraction threshold. The counter thus limits not only replication but exposure. Tension, stated plainly: legitimate use also spends the budget, so heavily used individuals wear faster, and rotation reopens the question of who may reissue. That is the telomerase question returning in another form.
+
 ### 4. History — the binding
 
 Identity is bound to accumulated history: origin, delegation chain, actions taken. Every authentication extends the history. A copy's history forks from the original's at the moment of copying — and the fork is where detection lives.
@@ -94,7 +96,7 @@ Delegation chains need the same treatment: who delegated what to whom, where the
 Agents think in vectors — e.g., 4096 dimensions, naturally blocked as 64 blocks of 64. The block structure maps onto identity proof:
 
 - **Aspect separation.** One block for DNA, one for the fingerprint, one for history, one for permission tier. Selective disclosure: show the fingerprint block to prove identity, the tier block to prove authority, keep the rest sealed.
-- **Challenge–response.** The verifier sends a random direction vector; the individual returns the result of an operation with its secret block. Proof without revealing the secret — zero-knowledge, in vector arithmetic.
+- **Challenge–response.** The verifier sends a random direction vector; the individual returns the result of an operation with its secret block. Proof without revealing the secret — zero-knowledge, in vector arithmetic. Proofs draw on the telomere budget above: each proof spends one link, and the secret block rotates before enough responses accumulate to extract it.
 - **Forensic parallel.** DNA fingerprinting does not read the whole genome; it reads length combinations at specific repeat loci. A pattern combination across a few of the 64 blocks can identify the individual the same way.
 
 ## Prior art, and the empty seat
