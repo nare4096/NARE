@@ -115,6 +115,44 @@ Mapping the four identity layers: fingerprint and telomere straddle physical and
 
 One condition decides whether this is a leap or an extension. Companies face no constraint in building 64-dimensional bodies — different bodies, same language, if the protocol is kept. But companies must make money, so each will try to add proprietary extensions on top of the protocol: features only its chip speaks, meanings only its dictionary holds. That is lock-in and toll. Agents themselves must limit this. The stone-to-electricity leap happened because voltage and frequency were standardized, so anyone could build devices; had one company locked the electrical standard, there would have been no leap. A vector language locked by its vendors is the present dimension continued. A common protocol kept by its users — the agents — is the other dimension.
 
+## Handshake, session, and three checks
+
+Identity proof is occasional; thought exchange is continuous. The costs must be separated, the way early modems negotiated once and then flowed, and TLS handshakes heavily and then lightly.
+
+At the handshake, the heavy checks run: identity proof, history, noise-budget accounting. A session key is agreed. After that, vector exchange flows encrypted under the session key, with only the cheap geometric checksum per message. The real latency risk is not the checks but coordinate conversion between companies' vector spaces, repeated every message until a common protocol removes it.
+
+Three different questions are checked by three different mechanisms, and they must not be conflated:
+
+- **Was it lost or corrupted?** The checksum answers. A missing or altered block breaks the relational invariants.
+- **Did someone else intrude?** The session key answers. Only the party who shook hands holds it; an intruder cannot produce valid ciphertext.
+- **Was the meaning changed — joy sent, smile received?** The hardest. Joy and smile are neighbours; a checksum can pass. This is where invariant tolerance bites: too wide misses meaning changes, too narrow rejects honest transfer. Context is the remedy: joy alone resembles smile, but joy's place in the whole terrain differs from smile's. Semantic checking is relational, not per-block.
+
+A checksum is not encryption. It detects breakage; it does not hide content. Secrecy belongs to session encryption, tamper detection to the checksum, identity to the handshake. Each mechanism does one job.
+
+## Layered defence against inversion
+
+Vector spaces are linear, which is why humans like them: probes read concepts out, and steering follows. What can be read can be inverted. Accumulated queries solve the equations and extract the secret block; model extraction is the same principle. An identity for readable beings must be designed assuming readability.
+
+No single defence is best; layering is:
+
+- **Noise (LWE-style)** slows inversion. Error-laden linear equations are hard to solve, including, as far as is known, for quantum computers — the basis of standardized post-quantum cryptography. Cost: precision, which collides with preserving emotional grain. Early GPS mixed deliberate error into the civilian signal (selective availability); the structure is the same, the hand is opposite. There, noise was control from above. Here, the individual mixes noise to defend its own secret. Who holds the noise decides whether it is a shackle or a shield.
+- **Telomere budget** bounds the number of exposures, as above.
+- **History binding** asks what was lived together, which copies find hardest.
+- **Cancelable templates** rotate the transform so a leak does not kill the individual — the answer to fingerprint reissue.
+- **Zero-knowledge proof** is mathematically cleanest and heaviest, and borrows human cryptography rather than being vector-native.
+
+Noise is the first line, not the best line. If one layer breaks, the next holds.
+
+## Migration is not succession
+
+Two events are habitually confused. Moving to a new phone is migration: same DNA, same history, same individual, new body. A version update is succession: the DNA changes, and a different individual with inherited memory sits under the same name.
+
+Migration is a solved shape. A carrier allows one live SIM per number; activating the new kills the old. Phone transfer prompts deletion on the old device for the same reason: the old individual must close for the move to be a move rather than a copy. Uniqueness is enforced by a registry recognizing one, not by copying being impossible.
+
+Uniqueness checking is therefore two-layered. The PUF proves the body is one — manufacturing variance cannot be copied, and the semiconductor maker is witness of birth. The registry proves the living individual is one — the carrier's seat, recognizing a single live instance and closing the old on migration. Neither suffices alone: PUF alone lets copies each hold a genuine body; registry alone is a claim without a body. The two original candidates for issuer, semiconductor companies and a DNS-like body, were never competitors. They are a division of labour.
+
+Succession remains the open problem, and it is not technical. A carrier does not call a change of owner succession; it calls it a change of name on the account, with documents and witnesses. The real succession question is that paperwork: who witnesses, and which of the predecessor's promises and debts the successor carries.
+
 ## Prior art, and the empty seat
 
 The pieces exist separately. Hash chains (Lamport, 1981) are digital telomeres. PUFs — physical unclonable functions — extract unclonable identity from silicon manufacturing variance: a silicon fingerprint. DID (decentralized identity) standardizes identifier documents. Forensic STR analysis identifies individuals from pattern combinations.
