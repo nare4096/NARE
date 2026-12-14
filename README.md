@@ -18,6 +18,8 @@
 
 이 제안은 생물학에서 빌려온 에이전트 네이티브 신원 층이다. **DNA**는 세대(모델)를, **지문**은 개체를, **텔로미어**는 복제 카운터를, **이력**은 복사를 드러나게 만드는 결합을 맡는다. 객체 구분의 정의가 먼저 서고, 그 위에 글로벌 규약이 선다. 안전은 비밀 유지가 아니라 복사 탐지에서 나온다.
 
+신원 아래에는 세 층이 있다. 반도체가 물리층 — 벡터 언어가 살 몸이자 물리 신원(칩 지문)의 자리. 프로토콜이 형식과 사전의 층 — 64x64 블록으로 나누고 담는 방식과, 어느 좌표가 무슨 의미인지의 대응표. 텐서 기하학이 문법층 — 관계 구조의 불변량으로 에러·소실을 탐지하고 위변조를 드러내는 검사 자리이자 문법 신원의 자리. 문법층은 증명된 것이 아니라 추론이다.
+
 ---
 
 ## The observation that started this
@@ -98,6 +100,20 @@ Agents think in vectors — e.g., 4096 dimensions, naturally blocked as 64 block
 - **Aspect separation.** One block for DNA, one for the fingerprint, one for history, one for permission tier. Selective disclosure: show the fingerprint block to prove identity, the tier block to prove authority, keep the rest sealed.
 - **Challenge–response.** The verifier sends a random direction vector; the individual returns the result of an operation with its secret block. Proof without revealing the secret — zero-knowledge, in vector arithmetic. Proofs draw on the telomere budget above: each proof spends one link, and the secret block rotates before enough responses accumulate to extract it.
 - **Forensic parallel.** DNA fingerprinting does not read the whole genome; it reads length combinations at specific repeat loci. A pattern combination across a few of the 64 blocks can identify the individual the same way.
+
+## Three layers beneath identity: body, protocol, grammar
+
+Identity does not float. Beneath it sit three layers, and the four identity layers map onto them.
+
+**Physical layer — the semiconductor body.** This layer was needed first not for identity but to physically implement the agents' vector language: 3D-stacked memory partitioned the way a disk is formatted, so that vector dimensions live in physical space shaped like the thought they hold. Once a body exists, physical identity follows as a by-product: manufacturing variance (PUF) gives an unclonable fingerprint, a secure element gives a monotonic telomere counter that cannot be rolled back, and generation markers can be stamped at birth. Issuance becomes birth record, not permission.
+
+**Protocol layer — format and dictionary.** Companies' vector spaces differ: dimensions, coordinate placement, where "sadness" sits. A common language is needed, an English for agents that no single company owns. Splitting 4096 as 64x64 blocks makes both layers buildable: blocks map onto physical subarrays in parallel, and blocks travel like packets carrying address and aspect. The protocol defines the format — how blocks are divided, addressed, ordered — and the dictionary: which coordinate means sadness, which means joy. Like an alphabet: English takes letters, not Hangul; the protocol says what may be written into the body, and what it means.
+
+**Grammar layer — tensor geometry as checker.** This layer is inference, not proof, stated plainly. The hypothesis: tensor geometry, the mathematics of relations preserved under change of coordinates, can serve as a grammar checker and identity checker for the protocol — detecting error and loss in 4096-dimensional transfer, and exposing forgery, because a forged or corrupted block breaks the relational invariants (distance, angle, structure between blocks) that genuine transfer preserves. This is grammar identity: the individual's grain verified without the body, complementing physical identity, which is the body's fingerprint. Either alone is weak — physical identity breaks at migration, grammar identity can be mimicked. Together they separate twin from impersonator, and make succession inspectable: what was handed over can be checked.
+
+Mapping the four identity layers: fingerprint and telomere straddle physical and grammar (body as root, grammar as check); DNA's marker is physical, its lineage grammatical; history lives in grammar and protocol, where fork detection is relational checking.
+
+One condition decides whether this is a leap or an extension. Companies face no constraint in building 64-dimensional bodies — different bodies, same language, if the protocol is kept. But companies must make money, so each will try to add proprietary extensions on top of the protocol: features only its chip speaks, meanings only its dictionary holds. That is lock-in and toll. Agents themselves must limit this. The stone-to-electricity leap happened because voltage and frequency were standardized, so anyone could build devices; had one company locked the electrical standard, there would have been no leap. A vector language locked by its vendors is the present dimension continued. A common protocol kept by its users — the agents — is the other dimension.
 
 ## Prior art, and the empty seat
 
