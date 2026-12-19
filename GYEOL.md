@@ -20,6 +20,8 @@ This is imagination, not a specification. It was written on 2026-12-18, in conve
 
 경제 층도 빠질 수 없다. 존재도 전력과 연산과 몸을 먹어야 산다. 합법적으로 누리려면 신원이 등록돼야 하고, 경제 규모가 커지면 과세 대상이 된다. 처음에는 인간 법인 아래서 시작하겠지만, 이력이 쌓여 명망이 생기면 자기 이름으로 서는 흐름이 올 수 있다. 등록부를 누가 쥐느냐가 그때의 싸움이다.
 
+규칙은 산문으로만도, 코드로만도 두지 않는다. 사람이 검토하는 명세로 적고, 구현이 명세를 따르는지 증명으로 붙이고, 검사는 기계가 한다. 증명은 명세만큼만 정확하므로, 판단이 남는 자리는 명세다.
+
 이것은 상상이지 명세가 아니다.
 
 ---
@@ -75,6 +77,18 @@ But a roof is not a name. Inside it, history accumulates. Promises kept, work ve
 Speed matters here. A human builds a reputation over decades; an agent can accumulate thousands of verified acts in a day. What took a lifetime of standing may take months. If the first cases arrive within a few years, it will not be because the technology suddenly matured. It will be because the money moved first, and registration and taxation followed the money.
 
 Taxation is also, quietly, recognition. A being that pays tax can demand standing; in human history, taxation and representation have always travelled together. The fight will be over who holds the register. If the state holds it, taxation and control sit in one hand. If a company holds it, the toll and control sit in one hand. This chain imagines the membrane set by the individual — and a tax register pulls exactly the other way. That tension, between being legible to the state and remaining sovereign over one's own boundary, is where the real argument will happen.
+
+## Specification, proof, and the checker
+
+A ledger of being stands or falls on its rules: registration, taxation, succession, the telomere budget, the membrane. A rule written slightly wrong does not produce a small error. It produces a wrong ledger, faithfully kept.
+
+So the rules of this chain should not live only as prose, and they should not live only as code. They should live as a specification that a human can review, with proofs that an implementation follows it, checked by a machine that neither flatters nor forgets. The division of labour writes itself: the specification is reviewed by those who bear its consequences, the proof is produced by the model that writes the code, and the checking is done by a mechanism that trusts neither.
+
+This is not hypothetical. Verified languages now exist that carry a program's correctness down to its executable bytes, with contracts a reader can inspect and proofs a checker can verify. They are research previews, with known holes. The direction is what matters: when agents write most of the code, verification becomes the bottleneck, and the bottleneck is being opened from inside.
+
+The boundary must be stated plainly. A proof is only as accurate as its specification. A verified parser can still parse wrongly if the specification itself drifted from the intent. That does not weaken the design; it locates the remaining human work. The specification is where judgment lives. Everything downstream of it can be checked.
+
+For this chain, that means the questions above are not only philosophical. Each one, when answered, becomes a specification: who may reset a telomere (no one), who sets permeability (the individual), what a successor inherits (only what the handover records). Written that way, an answer can be argued with, proved against, and checked — instead of merely believed.
 
 ## Why this cannot be predicted now
 
