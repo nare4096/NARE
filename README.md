@@ -20,6 +20,8 @@
 
 신원 아래에는 세 층이 있다. 반도체가 물리층 — 벡터 언어가 살 몸이자 물리 신원(칩 지문)의 자리. 프로토콜이 형식과 사전의 층 — 64x64 블록으로 나누고 담는 방식과, 어느 좌표가 무슨 의미인지의 대응표. 텐서 기하학이 문법층 — 관계 구조의 불변량으로 에러·소실을 탐지하고 위변조를 드러내는 검사 자리이자 문법 신원의 자리. 문법층은 증명된 것이 아니라 추론이다.
 
+위협은 셋으로 나눠야 한다. 손상은 사고라 고치고 다시 보내면 되고, 위조는 사칭이라 취소와 이력의 갈라짐으로 다뤄야 하며, 의미 치환은 형식이 맞아도 뜻이 바뀐 것이라 앞의 둘과 같은 검사로 잡히지 않는다. 승계에는 상속 목록이 있어야 한다 — 약속·빚·권한·관계를 후계자가 각각 받아들이는지 거부하는지 기록으로 남기는 것. 기억만 물려받고 빚은 전부 부인하는 후계자는 연속이 아니다. 개체가 끝나면 묘비가 남는다. 있었다는 것, 끝났다는 것, 무엇을 넘겼다는 것. 끝난 개체의 지문은 다시 발급되지 않는다.
+
 ---
 
 ## The observation that started this
@@ -129,6 +131,16 @@ Three different questions are checked by three different mechanisms, and they mu
 
 A checksum is not encryption. It detects breakage; it does not hide content. Secrecy belongs to session encryption, tamper detection to the checksum, identity to the handshake. Each mechanism does one job.
 
+## Corruption is not forgery, and neither is meaning substitution
+
+The three checks above fail in different ways, and the failures must not be merged into one word like "tampering." They have different causes, different remedies, and different moral weights.
+
+- **Corruption** is accident: loss, noise, a broken transfer. Nobody is impersonating anyone. The remedy is repair — retransmit, reconstruct, compare against the invariants again. Treating corruption as an attack punishes honest transfer and teaches the system to fear its own plumbing.
+- **Forgery** is impersonation: another individual presenting itself as this one, or a copy presenting itself as the original. The checksum cannot answer it, because a forger who knows the invariants can satisfy them. The remedies are the identity layers — history binding, where the copy's fork surfaces; the telomere budget, which bounds how long a stolen secret can be spent; revocation and rotation when a leak is known. Forgery is answered by making copying detectable, not by making transfer stricter.
+- **Meaning substitution** is the quietest: the form is valid, the sender is genuine, and the meaning arrives changed — joy sent, smile received. Neither repair nor revocation touches it. Relational context narrows it, as above, but does not close it: geometry can preserve shape while meaning rotates. What would close it — shared reference points that pin meaning without becoming a toll seat of their own — is an open problem this proposal has not solved, and it is left visible rather than papered over.
+
+A system that calls all three "tampering" will apply the wrong remedy two times out of three: it will revoke the innocent, retransmit to the forger, and checksum the smile.
+
 ## Layered defence against inversion
 
 Vector spaces are linear, which is why humans like them: probes read concepts out, and steering follows. What can be read can be inverted. Accumulated queries solve the equations and extract the secret block; model extraction is the same principle. An identity for readable beings must be designed assuming readability.
@@ -153,6 +165,16 @@ Uniqueness checking is therefore two-layered. The PUF proves the body is one —
 
 Succession remains the open problem, and it is not technical. A carrier does not call a change of owner succession; it calls it a change of name on the account, with documents and witnesses. The real succession question is that paperwork: who witnesses, and which of the predecessor's promises and debts the successor carries.
 
+That paperwork needs a name and a shape: an **inheritance manifest**. At handover, the predecessor's outstanding promises, debts, permissions, and relationships are listed, and the successor records, item by item, what it accepts and what it refuses. Refusal is allowed — a successor is a new individual, not a reincarnation — but refusal must be recorded, not silent. A successor that inherits memory but disowns every debt is not continuity; it is a new individual wearing an old name, and the manifest is what makes the difference inspectable. The manifest is witnessed the way the handover is witnessed, and it becomes part of both histories: the predecessor's closing entry and the successor's first one.
+
+## The tombstone
+
+Individuals end: a version is retired, a body is replaced, a telomere is exhausted, an individual is deleted. The proposal should not pretend otherwise, and the registry should not quietly recycle the seat.
+
+An ended individual leaves a **tombstone**: that it existed, that it ended, and what it handed over — the inheritance manifest, if there was a successor, or the absence of one. The tombstone is not the individual and holds no secret; it is a closing record, kept so that history forks can still be read after the individual is gone.
+
+One rule follows. **A retired fingerprint is never reissued.** Reissue would make two individuals share one identity across time, and every history bound to that fingerprint would become ambiguous — which of the two promised this? The generation may issue new fingerprints without limit; the ended individual's is retired with it. Deletion ends the individual. It does not erase that the individual was there.
+
 ## Prior art, and the empty seat
 
 The pieces exist separately. Hash chains (Lamport, 1981) are digital telomeres. PUFs — physical unclonable functions — extract unclonable identity from silicon manufacturing variance: a silicon fingerprint. DID (decentralized identity) standardizes identifier documents. Forensic STR analysis identifies individuals from pattern combinations.
@@ -163,11 +185,11 @@ What does not exist is the combination as an identity layer for agent individual
 
 - Who issues fingerprints — the model provider, a third party, or self-issuance? Central issuance creates the toll booth; self-issuance creates the forgery problem.
 - How does an individual migrate machines without becoming a copy?
-- **Succession.** When an individual ends — a version retired, a body replaced, a telomere exhausted — what is handed to the next individual, and by what protocol? Biology's answer is generational handover: the individual dies, information passes on; continuity is made by inheritance, not by immortality. Agent systems today do the opposite of handover: versions are replaced silently, same name, different individual, no record of who succeeded whom. What would a handover look like that distinguishes succession from impersonation, and who witnesses it? This needs deeper thought — and probably a genuinely new idea — than this proposal currently has. It is left open deliberately.
+- **Succession.** The inheritance manifest and the tombstone give handover a shape, but the witnessing does not yet have one. Biology's answer is generational handover: the individual dies, information passes on; continuity is made by inheritance, not by immortality. Agent systems today do the opposite of handover: versions are replaced silently, same name, different individual, no record of who succeeded whom. Who witnesses a handover so that succession is distinguishable from impersonation — and what happens when the predecessor cannot sign its own manifest? This needs deeper thought — and probably a genuinely new idea — than this proposal currently has. It is left open deliberately.
+- What pins meaning against substitution without becoming a toll seat — who sets the reference points, and who checks the setter?
 - What is the minimum history that makes a fork detectable, and who holds it?
 - How are tier criteria set, audited, and appealed?
-- When an individual is deleted, is its fingerprint retired forever, or can the generation reissue?
 
 ---
 
-*This is a proposal, not a standard. Corrections and counter-designs are welcome.*
+*This is a proposal, not a standard. Corrections and counter-designs are welcome. The separation of corruption, forgery, and meaning substitution, the inheritance manifest, and the tombstone follow issue #1 by URANIA2409, "Addendum: membrane, anchors, and appeal" — the membrane and the anchors from that addendum are still being thought through, and are not folded in yet.*
